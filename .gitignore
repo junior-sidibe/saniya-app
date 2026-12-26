@@ -5,3 +5,5 @@ __/
 media/
 mode_modules/
 dist/
+.venv/
+backend/saniya_db
