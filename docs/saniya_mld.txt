@@ -1,0 +1,195 @@
+MLD - PROJET SANIYA
+Légende : [PK] clé primaire, # clé étrangère, ? valeur facultative
+
+utilisateur (
+    id [PK],
+    nom,
+    prenom,
+    email,
+    telephone,
+    mot_de_passe,
+    date_creation,
+    statut,
+    #centre_id? -> centre_traitement,
+    #commune_supervisee_id? -> commune,
+    #entreprise_id? -> entreprise_collecte
+)
+
+role (
+    id [PK],
+    libelle,
+    description
+)
+
+agent (
+    utilisateur_id [PK] #utilisateur,
+    matricule,
+    disponible,
+    #entreprise_id -> entreprise_collecte
+)
+
+notification (
+    id [PK],
+    message,
+    lue,
+    date_envoi,
+    #utilisateur_id -> utilisateur
+)
+
+commune (
+    id [PK],
+    nom,
+    description,
+    #entreprise_id? -> entreprise_collecte
+)
+
+quartier (
+    id [PK],
+    nom,
+    description,
+    #commune_id -> commune
+)
+
+zone_collecte (
+    id [PK],
+    nom,
+    description,
+    statut,
+    #commune_id -> commune
+)
+
+point_collecte (
+    id [PK],
+    nom,
+    adresse,
+    latitude,
+    longitude,
+    statut,
+    #quartier_id -> quartier
+)
+
+bac (
+    id [PK],
+    code,
+    capacite,
+    niveau_remplissage,
+    statut,
+    #point_collecte_id -> point_collecte,
+    #type_dechet_id -> type_dechet
+)
+
+type_dechet (
+    id [PK],
+    libelle,
+    description
+)
+
+signalement (
+    id [PK],
+    description,
+    photo,
+    latitude,
+    longitude,
+    date_creation,
+    statut,
+    motif_rejet,
+    #auteur_id -> utilisateur,
+    #type_dechet_id -> type_dechet,
+    #quartier_id -> quartier
+)
+
+historique_statut (
+    id [PK],
+    ancien_statut,
+    nouveau_statut,
+    date,
+    #signalement_id -> signalement
+)
+
+entreprise_collecte (
+    id [PK],
+    nom,
+    adresse,
+    telephone,
+    email
+)
+
+vehicule (
+    id [PK],
+    immatriculation,
+    type,
+    capacite,
+    statut,
+    #entreprise_id -> entreprise_collecte
+)
+
+collecte (
+    id [PK],
+    date_prevue,
+    date_fin,
+    statut,
+    observation,
+    #entreprise_id -> entreprise_collecte
+)
+
+intervention (
+    id [PK],
+    date_debut,
+    date_fin,
+    statut,
+    observation,
+    date_validation,
+    #collecte_id -> collecte,
+    #signalement_id -> signalement,
+    #validateur_id? -> utilisateur
+)
+
+centre_traitement (
+    id [PK],
+    nom,
+    type,
+    adresse,
+    latitude,
+    longitude
+)
+
+reception_dechet (
+    id [PK],
+    quantite,
+    date_reception,
+    traitement,
+    #centre_id -> centre_traitement,
+    #type_dechet_id -> type_dechet,
+    #collecte_id? -> collecte
+)
+
+utilisateur_role (
+    #utilisateur_id -> utilisateur,
+    #role_id -> role,
+    [PK] (utilisateur_id, role_id)
+)
+
+zone_quartier (
+    #zone_collecte_id -> zone_collecte,
+    #quartier_id -> quartier,
+    [PK] (zone_collecte_id, quartier_id)
+)
+
+affectation (
+    #collecte_id -> collecte,
+    #agent_id -> agent,
+    date_affectation,
+    [PK] (collecte_id, agent_id)
+)
+
+collecte_vehicule (
+    #collecte_id -> collecte,
+    #vehicule_id -> vehicule,
+    [PK] (collecte_id, vehicule_id)
+)
+
+CONTRAINTES
+- email, matricule et immatriculation sont uniques.
+- Une collecte a au moins un agent affecté avant de démarrer (RG14).
+- Les quartiers d'une zone appartiennent à la même commune que la zone.
+- Une intervention validée est nécessaire pour résoudre un signalement (RG07).

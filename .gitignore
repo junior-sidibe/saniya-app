@@ -1,0 +1,7 @@
+venv/
+__/
+*.pyc
+.env
+media/
+mode_modules/
+dist/
