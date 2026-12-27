@@ -17,3 +17,13 @@ class RegisterSerializer(serializers.ModelSerializer):
         role, _ = Role.objects.get_or_create(name='CITOYEN')
         user.roles.add(role)
         return user
+
+
+class ProfileSerializer(serializers.ModelSerializer):
+    roles = serializers.SlugRelatedField(many=True, read_only=True,
+                                         slug_field='name')
+
+    class Meta:
+        model = User
+        fields = ['id', 'email', 'first_name', 'last_name', 'phone', 'roles']
+        read_only_fields = ['email']
