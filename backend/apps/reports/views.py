@@ -9,6 +9,7 @@ from rest_framework.views import APIView
 
 from .permissions import IsManager
 from .serializers import ManagerReportSerializer
+from apps.notifications.models import Notification
 
 
 class ReportListCreateView(generics.ListCreateAPIView):
@@ -57,4 +58,11 @@ class ReportDecisionView(APIView):
             report.rejection_reason = reason
         report.status = self.decision
         report.save()
+
+        message = f'Votre signalement n° {report.pk} : {report.get_status_display()}.'
+        if report.rejection_reason:
+                    message += f' Motif : {report.rejection_reason}'
+        Notification.objects.create(user=report.author, message=message)
         return Response(ManagerReportSerializer(report).data)
+
+       
