@@ -36,6 +36,9 @@ class User(AbstractUser):
     phone = models.CharField(max_length=20, blank=True)
     roles = models.ManyToManyField(Role, blank=True, related_name='users')
 
+    company = models.ForeignKey('companies.Company', on_delete=models.SET_NULL, # designe quelle responsable travail pour tel entreprise 
+                                null=True, blank=True, related_name='managers')
+
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['first_name', 'last_name']
 

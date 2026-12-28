@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'apps.geography',
     'apps.waste',
     'apps.reports',
+    'apps.companies',
 ]
 
 MIDDLEWARE = [

@@ -8,6 +8,9 @@ class Commune(models.Model):
     name = models.CharField(max_length=100, unique=True)
     description = models.TextField(blank=True)
 
+    company = models.ForeignKey('companies.Company', on_delete=models.SET_NULL,  # permet de designer l'entreprise qui dessert la commune
+                                null=True, blank=True, related_name='communes')
+
     def __str__(self):
         return self.name
 
