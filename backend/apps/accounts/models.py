@@ -39,6 +39,10 @@ class User(AbstractUser):
     company = models.ForeignKey('companies.Company', on_delete=models.SET_NULL, # designe quelle responsable travail pour tel entreprise 
                                 null=True, blank=True, related_name='managers')
 
+    supervised_commune = models.ForeignKey(  # pour superviser les communes 
+        'geography.Commune', on_delete=models.SET_NULL,
+        null=True, blank=True, related_name='supervisors')
+
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['first_name', 'last_name']
 
