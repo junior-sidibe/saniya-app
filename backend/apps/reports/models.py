@@ -27,5 +27,21 @@ class Report(models.Model):  # Signalement
     waste_type = models.ForeignKey('waste.WasteType', on_delete=models.PROTECT)
     quartier = models.ForeignKey('geography.Quartier', on_delete=models.PROTECT)
 
+    def save(self, *args, **kwargs):
+        old = (Report.objects.filter(pk=self.pk)
+               .values_list('status', flat=True).first())
+        super().save(*args, **kwargs)
+        if old != self.status:
+            StatusHistory.objects.create(report=self, old_status=old or '',
+                                         new_status=self.status)
+
     def __str__(self):
         return f'Signalement {self.pk} - {self.get_status_display()}'
+
+
+class StatusHistory(models.Model):
+    report = models.ForeignKey(Report, on_delete=models.CASCADE,
+                               related_name='history')
+    old_status = models.CharField(max_length=20, blank=True)
+    new_status = models.CharField(max_length=20)
+    changed_at = models.DateTimeField(auto_now_add=True)

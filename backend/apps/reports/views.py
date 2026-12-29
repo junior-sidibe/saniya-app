@@ -20,9 +20,10 @@ class ReportListCreateView(generics.ListCreateAPIView):
         return Report.objects.filter(author=self.request.user).order_by('-created_at')
 
     def perform_create(self, serializer):
-        serializer.save(author=self.request.user)  # RG04
-
-
+            report = serializer.save(author=self.request.user)
+            Notification.objects.create(
+            user=report.author,
+            message=f'Votre signalement n° {report.pk} a bien été enregistré.')
 class ReportDetailView(generics.RetrieveAPIView):
     serializer_class = ReportSerializer
     permission_classes = [permissions.IsAuthenticated]
