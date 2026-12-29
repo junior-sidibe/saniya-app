@@ -21,6 +21,10 @@ class Collection(models.Model):  # Collecte
     vehicles = models.ManyToManyField('companies.Vehicle')
 
 
+    def __str__(self):
+            return f'Collecte n° {self.pk} du {self.scheduled_at:%d/%m/%Y}'
+
+
 class Assignment(models.Model):  # Affectation
     collection = models.ForeignKey(Collection, on_delete=models.CASCADE)
     agent = models.ForeignKey('companies.Agent', on_delete=models.PROTECT)

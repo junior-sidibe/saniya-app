@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'apps.companies',
     'apps.notifications',
     'apps.collection',
+    'apps.recycling',
 ]
 
 MIDDLEWARE = [

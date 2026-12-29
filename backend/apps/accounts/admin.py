@@ -13,7 +13,7 @@ class CustomUserAdmin(UserAdmin):
     list_display = ['email', 'first_name', 'last_name', 'is_active']
     fieldsets = (
         (None, {'fields': ('email', 'password')}),
-        ('Profil', {'fields': ('first_name', 'last_name', 'phone', 'roles', 'company', 'supervised_commune')}),
+        ('Profil', {'fields': ('first_name', 'last_name', 'phone', 'roles', 'company', 'supervised_commune', 'treatment_center')}),
         ('Permissions', {'fields': ('is_active', 'is_staff', 'is_superuser')}),
     )
     add_fieldsets = (
